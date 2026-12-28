@@ -85,7 +85,7 @@ display:flex;justify-content:space-between;align-items:center;gap:20px
 footer{border-top:1px solid #293858;padding:30px 0;color:#aab6d0}
 .modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.modal-box{padding:25px;width:100%;max-width:450px}
+.modal-box{padding:25px;width:100%;max-width:450px;max-height:90vh;overflow-y:auto}
 .modal-box h2{margin-bottom:10px}
 .field{margin:14px 0}
 .field label{display:block;color:#aab6d0;margin-bottom:7px;font-size:13px}
@@ -309,19 +309,43 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="modal-box">
 <h2>Place Your Order</h2>
 <p class="muted" id="productName"></p>
+
 <form id="orderForm">
 <div class="field">
 <label>Your Name</label>
 <input id="name" required placeholder="Enter your name">
 </div>
+
 <div class="field">
 <label>Phone Number</label>
 <input id="phone" required type="tel" placeholder="03XXXXXXXXX">
 </div>
+
 <div class="field">
 <label>Order Details</label>
 <textarea id="details" placeholder="Tell us what you need"></textarea>
 </div>
+
+<div class="field">
+<label>Payment Method</label>
+<select id="paymentMethod" onchange="showPaymentInfo()" style="width:100%;padding:13px;border:1px solid #344466;border-radius:9px;background:#0b1223;color:white">
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>
+<option value="Pay Later">Pay Later / Confirm with VYBORA</option>
+</select>
+</div>
+
+<div id="paymentInfo" style="padding:13px;background:#ffffff0b;border:1px solid #344466;border-radius:9px;color:#aab6d0;line-height:1.7;font-size:13px">
+<strong style="color:#55e3ed">JazzCash</strong><br>
+Send payment to: <strong>03026853364</strong><br>
+Account title/receiver details verify kar ke payment karein.
+</div>
+
+<div class="field">
+<label>Transaction ID (if already paid)</label>
+<input id="transactionId" placeholder="Enter transaction ID after payment">
+</div>
+
 <div class="modal-buttons">
 <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
 <button type="submit" class="btn" id="submitOrder">Submit Order →</button>
@@ -380,6 +404,19 @@ function closeModal(){
 document.getElementById("orderModal").classList.remove("show");
 }
 
+function showPaymentInfo(){
+const method=document.getElementById("paymentMethod").value;
+const box=document.getElementById("paymentInfo");
+
+if(method==="JazzCash"){
+box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account title/receiver details verify kar ke payment karein.';
+}else if(method==="Easypaisa"){
+box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account title/receiver details verify kar ke payment karein.';
+}else{
+box.innerHTML='<strong style="color:#55e3ed">Pay Later</strong><br>VYBORA team WhatsApp par payment confirm karegi.';
+}
+}
+
 document.getElementById("orderForm").addEventListener("submit",async function(e){
 e.preventDefault();
 
@@ -411,15 +448,34 @@ p_price:data.price
 if(error) throw error;
 
 const orderId=createdOrder;
+const paymentMethod=document.getElementById("paymentMethod").value;
+const transactionId=document.getElementById("transactionId").value.trim();
+
+if(transactionId){
+const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc(
+"submit_vybora_payment",
+{
+p_order_id:orderId,
+p_phone:data.phone,
+p_payment_method:paymentMethod,
+p_transaction_id:transactionId
+}
+);
+
+if(paymentError) throw paymentError;
+if(!paymentSaved) throw new Error("Payment details could not be linked to this order.");
+}
+
 const message=
 "Hello VYBORA!%0A"+
 "Order ID: "+orderId+"%0A"+
 "Product: "+encodeURIComponent(data.service)+"%0A"+
 "Name: "+encodeURIComponent(data.customer_name)+"%0A"+
 "Phone: "+encodeURIComponent(data.phone)+"%0A"+
-"Details: "+encodeURIComponent(data.message);
+"Details: "+encodeURIComponent(data.message)+"%0APayment: "+encodeURIComponent(paymentMethod)+"%0ATransaction ID: "+encodeURIComponent(transactionId||"Not provided");
 
 this.reset();
+showPaymentInfo();
 closeModal();
 
 window.open("https://wa.me/"+WHATSAPP+"?text="+message,"_blank");
@@ -437,6 +493,7 @@ button.innerText="Submit Order →";
 
 document.getElementById("trackForm").addEventListener("submit",async function(e){
 e.preventDefault();
+
 const button=document.getElementById("trackButton");
 const message=document.getElementById("trackMessage");
 const result=document.getElementById("trackResult");
@@ -573,7 +630,10 @@ let html=`<table>
 <th>Price</th>
 <th>Details</th>
 <th>Date</th>
-<th>Status</th>
+<th>Order Status</th>
+<th>Payment Method</th>
+<th>Transaction ID</th>
+<th>Payment Status</th>
 </tr>`;
 
 orders.forEach(o=>{
@@ -593,11 +653,35 @@ html+=`<tr>
 <option value="Cancelled" ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
 </select>
 </td>
+<td>${safe(o.payment_method||"Not selected")}</td>
+<td>${safe(o.transaction_id||"-")}</td>
+<td>
+<select onchange="updatePaymentStatus(${Number(o.id)},this.value)">
+<option value="Unpaid" ${(o.payment_status||"Unpaid")==="Unpaid"?"selected":""}>Unpaid</option>
+<option value="Under Review" ${o.payment_status==="Under Review"?"selected":""}>Under Review</option>
+<option value="Paid" ${o.payment_status==="Paid"?"selected":""}>Paid</option>
+<option value="Rejected" ${o.payment_status==="Rejected"?"selected":""}>Rejected</option>
+</select>
+</td>
 </tr>`;
 });
 
 html+="</table>";
 table.innerHTML=html;
+}
+
+async function updatePaymentStatus(id,paymentStatus){
+const {error}=await supabaseClient
+.from("orders")
+.update({payment_status:paymentStatus})
+.eq("id",id);
+
+if(error){
+alert("Payment status update failed: "+error.message);
+}else{
+alert("Payment status updated. Please verify the actual payment before marking Paid.");
+await showOrders();
+}
 }
 
 async function updateStatus(id,status){
