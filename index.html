@@ -6,24 +6,15 @@
 <meta name="theme-color" content="#080c19">
 <title>VYBORA | Premium Digital Studio</title>
 <meta name="description" content="VYBORA - Your trusted destination for digital services, premium products and online solutions. Explore our services and place your order today.">
-
 <meta name="keywords" content="VYBORA, digital services, online services, premium digital products, Pakistan">
-
 <meta name="author" content="VYBORA">
-
 <meta name="robots" content="index, follow">
-
-<meta name="theme-color" content="#080b14">
-
 <link rel="canonical" href="https://jimibhai46-tech.github.io/vybora/">
-
 <meta property="og:title" content="VYBORA - Premium Digital Services">
-
 <meta property="og:description" content="Explore premium digital services and products at VYBORA.">
-
 <meta property="og:url" content="https://jimibhai46-tech.github.io/vybora/">
-
 <meta property="og:type" content="website">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -117,11 +108,17 @@ td,th{padding:13px;border-bottom:1px solid #293858;text-align:left}
 th{color:#55e3ed}
 td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;border-radius:7px}
 .note{font-size:12px;color:#ffd58a;line-height:1.6;margin-top:20px}
+.track-box{max-width:650px;padding:25px;background:linear-gradient(145deg,#1b2948,#11182c);border:1px solid #293858;border-radius:18px}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.track-result{display:none;margin-top:18px;padding:18px;border:1px solid #344466;border-radius:12px;background:#ffffff0b;line-height:1.8}
+.track-result.show{display:block}
+.track-result strong{color:#55e3ed}
 #message{margin-top:12px;font-size:13px;color:#55e3ed;line-height:1.6}
 @media(max-width:750px){
 .hero{grid-template-columns:1fr}
 .cards,.steps,.stats{grid-template-columns:1fr}
 .links{display:none}
+.track-grid{grid-template-columns:1fr}
 .contact{flex-direction:column;align-items:flex-start}
 .hero h1{font-size:48px}
 }
@@ -138,6 +135,7 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <a href="#home">Home</a>
 <a href="#services">Services</a>
 <a href="#products">Products</a>
+<a href="#tracking">Track Order</a>
 <a href="#contact">Contact</a>
 </div>
 <a href="#services" class="btn">Explore Now →</a>
@@ -245,6 +243,28 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="step"><b>STEP 01</b><h3>Choose</h3><p class="muted">Select a service or product.</p></div>
 <div class="step"><b>STEP 02</b><h3>Contact</h3><p class="muted">Send your requirements on WhatsApp.</p></div>
 <div class="step"><b>STEP 03</b><h3>Receive</h3><p class="muted">Confirm delivery and receive your order.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="tracking">
+<h2 class="heading">Track Your Order</h2>
+<p class="sub">Enter the Order ID and phone number you used when placing your order.</p>
+<div class="track-box">
+<form id="trackForm">
+<div class="track-grid">
+<div class="field">
+<label>Order ID</label>
+<input id="trackOrderId" type="number" min="1" required placeholder="e.g. 1024">
+</div>
+<div class="field">
+<label>Phone Number</label>
+<input id="trackPhone" type="tel" required placeholder="03XXXXXXXXX">
+</div>
+</div>
+<button class="btn" type="submit" id="trackButton">Track Order →</button>
+<p id="trackMessage" class="muted" style="margin-top:12px"></p>
+<div id="trackResult" class="track-result"></div>
+</form>
 </div>
 </section>
 
@@ -377,14 +397,18 @@ price:selectedPrice
 };
 
 try{
-const {error}=await supabaseClient
+const {data:createdOrder,error}=await supabaseClient
 .from("orders")
-.insert(data);
+.insert(data)
+.select("id")
+.single();
 
 if(error) throw error;
 
+const orderId=createdOrder.id;
 const message=
 "Hello VYBORA!%0A"+
+"Order ID: "+orderId+"%0A"+
 "Product: "+encodeURIComponent(data.service)+"%0A"+
 "Name: "+encodeURIComponent(data.customer_name)+"%0A"+
 "Phone: "+encodeURIComponent(data.phone)+"%0A"+
@@ -395,7 +419,7 @@ closeModal();
 
 window.open("https://wa.me/"+WHATSAPP+"?text="+message,"_blank");
 
-alert("Your order has been submitted successfully!");
+alert("Your order has been submitted successfully!\nYour Order ID is: "+orderId+"\nPlease save this ID to track your order.");
 
 }catch(error){
 console.error(error);
@@ -403,6 +427,54 @@ messageBox.innerText="Order could not be submitted. Please try again or contact 
 }finally{
 button.disabled=false;
 button.innerText="Submit Order →";
+}
+});
+
+document.getElementById("trackForm").addEventListener("submit",async function(e){
+e.preventDefault();
+const button=document.getElementById("trackButton");
+const message=document.getElementById("trackMessage");
+const result=document.getElementById("trackResult");
+const orderId=Number(document.getElementById("trackOrderId").value);
+const phone=document.getElementById("trackPhone").value.trim();
+
+result.classList.remove("show");
+result.innerHTML="";
+message.innerText="Checking your order...";
+button.disabled=true;
+button.innerText="Checking...";
+
+try{
+const {data,error}=await supabaseClient.rpc("track_vybora_order",{
+p_order_id:orderId,
+p_phone:phone
+});
+
+if(error) throw error;
+
+if(!data||!data.length){
+message.innerText="Order not found. Please check your Order ID and phone number.";
+return;
+}
+
+const order=data[0];
+
+message.innerText="Order found successfully.";
+
+result.innerHTML=`<p><strong>Order ID:</strong> ${safe(orderId)}</p>
+<p><strong>Service / Product:</strong> ${safe(order.service||"-")}</p>
+<p><strong>Status:</strong> ${safe(order.status||"-")}</p>
+<p><strong>Price:</strong> Rs. ${Number(order.price||0).toLocaleString()}</p>
+<p><strong>Order Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>`;
+
+result.classList.add("show");
+
+}catch(error){
+console.error(error);
+message.innerText="Could not track order right now. Please try again.";
+}finally{
+button.disabled=false;
+button.innerText="Track Order →";
 }
 });
 
@@ -556,6 +628,7 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 // Restore existing admin session if available
 (async()=>{
 const {data}=await supabaseClient.auth.getSession();
+
 if(data.session){
 if(data.session.user.id==="06333438-19c1-4db6-a88e-26e4417a7107"){
 openAdmin(data.session.user);
