@@ -122,6 +122,26 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 .contact{flex-direction:column;align-items:flex-start}
 .hero h1{font-size:48px}
 }
+
+/* PORTFOLIO GALLERY */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.portfolio-card{overflow:hidden;border:1px solid #293858;border-radius:18px;background:linear-gradient(145deg,#1b2948,#11182c);transition:.25s}
+.portfolio-card:hover{transform:translateY(-6px);border-color:#55e3ed}
+.portfolio-art{height:190px;display:flex;align-items:center;justify-content:center;padding:22px;position:relative;overflow:hidden}
+.portfolio-art.brand{background:radial-gradient(circle at 25% 25%,#8a6bff,#211b54 55%,#10152d)}
+.portfolio-art.cv{background:linear-gradient(135deg,#dce7f2,#91a8c4)}
+.portfolio-art.social{background:linear-gradient(135deg,#f7a7a1,#7548b8)}
+.mock-brand{font-size:35px;font-weight:900;letter-spacing:5px;text-shadow:0 8px 25px #0006}
+.mock-cv{background:#fff;color:#24334c;width:150px;height:170px;padding:17px;box-shadow:0 12px 30px #0004;font-size:9px}
+.mock-cv b{display:block;font-size:17px;margin-bottom:8px}
+.mock-cv i{display:block;height:5px;background:#b8c7d9;margin:8px 0;border-radius:4px}
+.mock-social{display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:rotate(-5deg)}
+.mock-social span{width:78px;height:78px;border-radius:12px;background:#fff9;color:#43245f;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 8px 20px #0003}
+.portfolio-info{padding:20px}
+.portfolio-info h3{margin-bottom:8px}
+.portfolio-info p{color:#aab6d0;font-size:14px;line-height:1.6}
+.portfolio-label{display:inline-block;color:#55e3ed;font-size:11px;letter-spacing:1.5px;margin-bottom:10px}
+@media(max-width:750px){.portfolio-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -134,6 +154,7 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="links">
 <a href="#home">Home</a>
 <a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
 <a href="#products">Products</a>
 <a href="#tracking">Track Order</a>
 <a href="#contact">Contact</a>
@@ -174,34 +195,41 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 
 <section class="wrap" id="services">
 <h2 class="heading">Our Services</h2>
-<p class="sub">Professional services to grow your brand.</p>
+<p class="sub">One place for digital, creative, typing and document support. Prices are starting estimates; final scope and price are confirmed before work begins.</p>
 <div class="cards">
-
-<div class="card">
-<div class="icon">🎨</div>
-<h3>Logo & Branding</h3>
-<p>Unique logo and branding designs for your business.</p>
-<div class="price">From Rs. 2,500</div>
-<button class="btn" onclick="order('Logo & Branding',2500)">Order Now</button>
+<div class="card"><div class="icon">🎨</div><h3>Logo & Branding</h3><p>Custom logo concepts, brand colours and a clean visual identity for your business.</p><div class="price">From Rs. 2,500</div><button class="btn" onclick="order('Logo & Branding',2500)">Order Now</button></div>
+<div class="card"><div class="icon">💻</div><h3>Website Development</h3><p>Responsive business websites, landing pages, portfolio sites and website updates.</p><div class="price">From Rs. 8,000</div><button class="btn" onclick="order('Website Development',8000)">Order Now</button></div>
+<div class="card"><div class="icon">📝</div><h3>Assignment Typing & Formatting</h3><p>Document typing, formatting, headings, references layout and proofreading support. You provide the academic content and instructions.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Assignment Typing & Formatting',500)">Order Now</button></div>
+<div class="card"><div class="icon">⌨️</div><h3>Data Entry & Typing</h3><p>Accurate data entry, PDF-to-Word typing, Excel sheets, copy typing and document conversion.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Data Entry & Typing',500)">Order Now</button></div>
+<div class="card"><div class="icon">📄</div><h3>CV & Resume Design</h3><p>Professional, readable CV and resume layouts for students, fresh graduates and professionals.</p><div class="price">From Rs. 1,500</div><button class="btn" onclick="order('CV & Resume Design',1500)">Order Now</button></div>
+<div class="card"><div class="icon">🖼️</div><h3>YouTube Thumbnails</h3><p>Eye-catching custom thumbnails designed to match your video topic and channel style.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('YouTube Thumbnail Design',500)">Order Now</button></div>
+<div class="card"><div class="icon">📱</div><h3>Social Media Posts</h3><p>Instagram, Facebook and promotional post designs for creators, shops and businesses.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Social Media Post Design',500)">Order Now</button></div>
+<div class="card"><div class="icon">📊</div><h3>PowerPoint Presentations</h3><p>Clean and attractive slide design, formatting, charts and presentation polishing.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('PowerPoint Presentation Design',1000)">Order Now</button></div>
+<div class="card"><div class="icon">📑</div><h3>PDF & Word Services</h3><p>PDF editing, Word formatting, file conversion, page layout and document cleanup.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('PDF & Word Services',500)">Order Now</button></div>
+<div class="card"><div class="icon">✍️</div><h3>Content Writing & Proofreading</h3><p>Website copy, product descriptions, proofreading and grammar improvement.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('Content Writing & Proofreading',1000)">Order Now</button></div>
+<div class="card"><div class="icon">🛍️</div><h3>Product Listing</h3><p>Product titles, descriptions, catalogue formatting and online store listing support.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('Product Listing',1000)">Order Now</button></div>
+<div class="card"><div class="icon">🧩</div><h3>Custom Digital Work</h3><p>Have another digital task? Tell us what you need and get a custom quote before confirming.</p><div class="price">Custom Quote</div><button class="btn" onclick="order('Custom Digital Work',0)">Request Quote</button></div>
 </div>
+</section>
 
-<div class="card">
-<div class="icon">📄</div>
-<h3>CV & Resume Design</h3>
-<p>Professional CV designs for students and job seekers.</p>
-<div class="price">From Rs. 1,500</div>
-<button class="btn" onclick="order('CV & Resume Design',1500)">Order Now</button>
+<section class="wrap" id="portfolio">
+<h2 class="heading">Our Creative Portfolio</h2>
+<p class="sub">A preview of the kind of creative work VYBORA can help you create.</p>
+<div class="portfolio-grid">
+<div class="portfolio-card">
+<div class="portfolio-art brand"><div class="mock-brand">VYBORA<span style="color:#55e3ed">.</span></div></div>
+<div class="portfolio-info"><span class="portfolio-label">BRANDING CONCEPT</span><h3>Modern Brand Identity</h3><p>A clean, premium visual direction for a modern digital brand.</p></div>
 </div>
-
-<div class="card">
-<div class="icon">💻</div>
-<h3>Website Design</h3>
-<p>Modern responsive websites for businesses.</p>
-<div class="price">From Rs. 8,000</div>
-<button class="btn" onclick="order('Website Design',8000)">Order Now</button>
+<div class="portfolio-card">
+<div class="portfolio-art cv"><div class="mock-cv"><b>YOUR NAME</b><span>PROFESSIONAL PROFILE</span><i></i><i style="width:75%"></i><br><b style="font-size:11px">EXPERIENCE</b><i></i><i></i><i style="width:65%"></i></div></div>
+<div class="portfolio-info"><span class="portfolio-label">RESUME DESIGN</span><h3>Professional CV Layout</h3><p>A neat and readable resume concept designed to present experience clearly.</p></div>
 </div>
-
+<div class="portfolio-card">
+<div class="portfolio-art social"><div class="mock-social"><span>CREATE</span><span>GROW</span><span>YOUR</span><span>BRAND</span></div></div>
+<div class="portfolio-info"><span class="portfolio-label">SOCIAL MEDIA DESIGN</span><h3>Social Content Concepts</h3><p>Eye-catching post layouts and visual ideas for creators and small businesses.</p></div>
 </div>
+</div>
+<p class="note">Portfolio preview concepts are illustrative samples, not customer projects. Replace them with your completed work as your portfolio grows.</p>
 </section>
 
 <section class="wrap" id="products">
@@ -330,18 +358,13 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <option value="Pay Later">Pay Later / Confirm with VYBORA</option>
 </select>
 </div>
-
 <div id="paymentInfo" style="padding:13px;background:#ffffff0b;border:1px solid #344466;border-radius:9px;color:#aab6d0;line-height:1.7;font-size:13px">
-<strong style="color:#55e3ed">JazzCash</strong><br>
-Send payment to: <strong>03026853364</strong><br>
-Account Title: <strong>Zafar Iqbal</strong>
+<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>.
 </div>
-
 <div class="field">
 <label>Transaction ID (if already paid)</label>
 <input id="transactionId" placeholder="Enter transaction ID after payment">
 </div>
-
 <div class="modal-buttons">
 <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
 <button type="submit" class="btn" id="submitOrder">Submit Order →</button>
@@ -403,11 +426,10 @@ document.getElementById("orderModal").classList.remove("show");
 function showPaymentInfo(){
 const method=document.getElementById("paymentMethod").value;
 const box=document.getElementById("paymentInfo");
-
 if(method==="JazzCash"){
-box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>';
+box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>.';
 }else if(method==="Easypaisa"){
-box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account Title: <strong>Zafar Iqbal</strong>';
+box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account Title: <strong>Zafar Iqbal</strong>.';
 }else{
 box.innerHTML='<strong style="color:#55e3ed">Pay Later</strong><br>VYBORA team WhatsApp par payment confirm karegi.';
 }
@@ -446,7 +468,6 @@ if(error) throw error;
 const orderId=createdOrder;
 const paymentMethod=document.getElementById("paymentMethod").value;
 const transactionId=document.getElementById("transactionId").value.trim();
-
 if(transactionId){
 const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc("submit_vybora_payment",{
 p_order_id:orderId,
@@ -454,11 +475,9 @@ p_phone:data.phone,
 p_payment_method:paymentMethod,
 p_transaction_id:transactionId
 });
-
 if(paymentError) throw paymentError;
 if(!paymentSaved) throw new Error("Payment details could not be linked to this order.");
 }
-
 const message=
 "Hello VYBORA!%0A"+
 "Order ID: "+orderId+"%0A"+
@@ -486,7 +505,6 @@ button.innerText="Submit Order →";
 
 document.getElementById("trackForm").addEventListener("submit",async function(e){
 e.preventDefault();
-
 const button=document.getElementById("trackButton");
 const message=document.getElementById("trackMessage");
 const result=document.getElementById("trackResult");
@@ -648,14 +666,12 @@ html+=`<tr>
 </td>
 <td>${safe(o.payment_method||"Not selected")}</td>
 <td>${safe(o.transaction_id||"-")}</td>
-<td>
-<select onchange="updatePaymentStatus(${Number(o.id)},this.value)">
+<td><select onchange="updatePaymentStatus(${Number(o.id)},this.value)">
 <option value="Unpaid" ${(o.payment_status||"Unpaid")==="Unpaid"?"selected":""}>Unpaid</option>
 <option value="Under Review" ${o.payment_status==="Under Review"?"selected":""}>Under Review</option>
 <option value="Paid" ${o.payment_status==="Paid"?"selected":""}>Paid</option>
 <option value="Rejected" ${o.payment_status==="Rejected"?"selected":""}>Rejected</option>
-</select>
-</td>
+</select></td>
 </tr>`;
 });
 
@@ -665,13 +681,8 @@ table.innerHTML=html;
 
 async function updatePaymentStatus(id,paymentStatus){
 const {error}=await supabaseClient.from("orders").update({payment_status:paymentStatus}).eq("id",id);
-
-if(error){
-alert("Payment status update failed: "+error.message);
-}else{
-alert("Payment status updated. Please verify the actual payment before marking Paid.");
-await showOrders();
-}
+if(error){alert("Payment status update failed: "+error.message);}
+else{alert("Payment status updated. Please verify the actual payment before marking Paid.");await showOrders();}
 }
 
 async function updateStatus(id,status){
