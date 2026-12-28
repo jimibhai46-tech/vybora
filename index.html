@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYBORA | Digital Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080b16;color:white}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #273550}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#4ed9ed}
+nav a{color:#ccc;text-decoration:none;margin-left:22px}
+.hero{padding:100px 8%;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero h1{font-size:65px;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,#4ed9ed,#9b7bff);color:transparent;background-clip:text}
+.hero p{color:#aab5cc;margin:20px 0;line-height:1.7}
+.btn{display:inline-block;background:linear-gradient(100deg,#8257f5,#426cf5);color:white;padding:14px 23px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-weight:bold}
+.panel{background:#151f35;border:1px solid #354464;padding:30px;border-radius:20px;width:350px}
+.panel h2{margin-bottom:20px}
+.stat{background:#202d48;padding:20px;margin:12px 0;border-radius:12px}
+section{padding:65px 8%}
+h2.title{font-size:35px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#121b2e;border:1px solid #273550;border-radius:16px;padding:25px}
+.card h3{margin:15px 0}
+.card p{color:#aab5cc;line-height:1.6;margin-bottom:18px}
+.price{font-size:22px;font-weight:bold;margin-bottom:18px;color:#4ed9ed}
+footer{text-align:center;padding:30px;border-top:1px solid #273550;color:#aaa}
+@media(max-width:750px){
+.hero{flex-direction:column;align-items:flex-start;padding-top:60px}
+.hero h1{font-size:45px}
+.panel{width:100%}
+.cards{grid-template-columns:1fr}
+nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VYBORA<span>.</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#store">Store</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<h1>Ideas into<br><span>Income.</span></h1>
+<p>Welcome to VYBORA. Discover creative services and digital products designed to help you grow.</p>
+<a class="btn" href="#store">Explore Store →</a>
+</div>
+<div class="panel">
+<h2>VYBORA Dashboard</h2>
+<div class="stat">🚀 Creative Digital Studio</div>
+<div class="stat">💎 Premium Digital Products</div>
+<div class="stat">🌍 Worldwide Services</div>
+<div class="stat">⚡ Easy WhatsApp Ordering</div>
+</div>
+</div>
+
+<section id="services">
+<h2 class="title">Our Services</h2>
+<div class="cards">
+<div class="card">
+<h3>🎨 Logo Design</h3>
+<p>Professional logo and branding designs for your business.</p>
+<div class="price">From Rs. 2,500</div>
+<button class="btn" onclick="order('Logo Design')">Order Now</button>
+</div>
+<div class="card">
+<h3>📄 CV Design</h3>
+<p>Modern and professional CV designs for job seekers.</p>
+<div class="price">From Rs. 1,500</div>
+<button class="btn" onclick="order('CV Design')">Order Now</button>
+</div>
+<div class="card">
+<h3>💻 Website Design</h3>
+<p>Responsive websites for businesses and personal brands.</p>
+<div class="price">From Rs. 8,000</div>
+<button class="btn" onclick="order('Website Design')">Order Now</button>
+</div>
+</div>
+</section>
+
+<section id="store">
+<h2 class="title">Digital Products</h2>
+<div class="cards">
+<div class="card">
+<h3>📘 CV Templates</h3>
+<p>Editable CV templates for students and professionals.</p>
+<div class="price">Rs. 799</div>
+<button class="btn" onclick="order('CV Templates')">Buy Now</button>
+</div>
+<div class="card">
+<h3>📱 Social Media Kit</h3>
+<p>Creative content templates for social media pages.</p>
+<div class="price">Rs. 1,199</div>
+<button class="btn" onclick="order('Social Media Kit')">Buy Now</button>
+</div>
+<div class="card">
+<h3>📊 Business Planner</h3>
+<p>Useful planning templates for small businesses.</p>
+<div class="price">Rs. 999</div>
+<button class="btn" onclick="order('Business Planner')">Buy Now</button>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">Let's Work Together</h2>
+<p style="color:#aaa;margin-bottom:20px">Have a project or want to order something? Contact us on WhatsApp.</p>
+<a class="btn" href="https://wa.me/923256493273">Contact on WhatsApp →</a>
+</section>
+
+<footer>
+© 2026 VYBORA. All Rights Reserved.
+</footer>
+
+<script>
+function order(product){
+let message="Hello VYBORA! I want to order: "+product;
+window.open("https://wa.me/923256493273?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+
+</body>
+</html>
