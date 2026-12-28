@@ -397,15 +397,20 @@ price:selectedPrice
 };
 
 try{
-const {data:createdOrder,error}=await supabaseClient
-.from("orders")
-.insert(data)
-.select("id")
-.single();
+const {data:createdOrder,error}=await supabaseClient.rpc(
+"submit_vybora_order",
+{
+p_customer_name:data.customer_name,
+p_phone:data.phone,
+p_service:data.service,
+p_message:data.message,
+p_price:data.price
+}
+);
 
 if(error) throw error;
 
-const orderId=createdOrder.id;
+const orderId=createdOrder;
 const message=
 "Hello VYBORA!%0A"+
 "Order ID: "+orderId+"%0A"+
