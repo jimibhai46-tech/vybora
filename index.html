@@ -309,23 +309,19 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="modal-box">
 <h2>Place Your Order</h2>
 <p class="muted" id="productName"></p>
-
 <form id="orderForm">
 <div class="field">
 <label>Your Name</label>
 <input id="name" required placeholder="Enter your name">
 </div>
-
 <div class="field">
 <label>Phone Number</label>
 <input id="phone" required type="tel" placeholder="03XXXXXXXXX">
 </div>
-
 <div class="field">
 <label>Order Details</label>
 <textarea id="details" placeholder="Tell us what you need"></textarea>
 </div>
-
 <div class="field">
 <label>Payment Method</label>
 <select id="paymentMethod" onchange="showPaymentInfo()" style="width:100%;padding:13px;border:1px solid #344466;border-radius:9px;background:#0b1223;color:white">
@@ -338,7 +334,7 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div id="paymentInfo" style="padding:13px;background:#ffffff0b;border:1px solid #344466;border-radius:9px;color:#aab6d0;line-height:1.7;font-size:13px">
 <strong style="color:#55e3ed">JazzCash</strong><br>
 Send payment to: <strong>03026853364</strong><br>
-Account title/receiver details verify kar ke payment karein.
+Account Title: <strong>Zafar Iqbal</strong>
 </div>
 
 <div class="field">
@@ -409,9 +405,9 @@ const method=document.getElementById("paymentMethod").value;
 const box=document.getElementById("paymentInfo");
 
 if(method==="JazzCash"){
-box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account title/receiver details verify kar ke payment karein.';
+box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>';
 }else if(method==="Easypaisa"){
-box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account title/receiver details verify kar ke payment karein.';
+box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account Title: <strong>Zafar Iqbal</strong>';
 }else{
 box.innerHTML='<strong style="color:#55e3ed">Pay Later</strong><br>VYBORA team WhatsApp par payment confirm karegi.';
 }
@@ -452,15 +448,12 @@ const paymentMethod=document.getElementById("paymentMethod").value;
 const transactionId=document.getElementById("transactionId").value.trim();
 
 if(transactionId){
-const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc(
-"submit_vybora_payment",
-{
+const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc("submit_vybora_payment",{
 p_order_id:orderId,
 p_phone:data.phone,
 p_payment_method:paymentMethod,
 p_transaction_id:transactionId
-}
-);
+});
 
 if(paymentError) throw paymentError;
 if(!paymentSaved) throw new Error("Payment details could not be linked to this order.");
@@ -671,10 +664,7 @@ table.innerHTML=html;
 }
 
 async function updatePaymentStatus(id,paymentStatus){
-const {error}=await supabaseClient
-.from("orders")
-.update({payment_status:paymentStatus})
-.eq("id",id);
+const {error}=await supabaseClient.from("orders").update({payment_status:paymentStatus}).eq("id",id);
 
 if(error){
 alert("Payment status update failed: "+error.message);
