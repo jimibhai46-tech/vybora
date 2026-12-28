@@ -4,144 +4,653 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080c19">
+
 <title>VYBORA | Premium Digital Studio</title>
-<meta name="description" content="VYBORA - Your trusted destination for digital services, premium products and online solutions. Explore our services and place your order today.">
-<meta name="keywords" content="VYBORA, digital services, online services, premium digital products, Pakistan">
-<meta name="author" content="VYBORA">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://jimibhai46-tech.github.io/vybora/">
-<meta property="og:title" content="VYBORA - Premium Digital Services">
-<meta property="og:description" content="Explore premium digital services and products at VYBORA.">
-<meta property="og:url" content="https://jimibhai46-tech.github.io/vybora/">
-<meta property="og:type" content="website">
+
+<meta name="description" content="VYBORA - Premium digital services, website development, graphic design and digital solutions.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
 font-family:Arial,sans-serif;
-background:radial-gradient(circle at top left,#19264d,transparent 40%),#080c19;
-color:white
-}
-a{text-decoration:none;color:inherit}
-.wrap{width:90%;max-width:1150px;margin:auto}
-header{position:sticky;top:0;z-index:10;background:#080c19ed;border-bottom:1px solid #273858}
-nav{height:75px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
-.logo span{color:#55e3ed}
-.links{display:flex;gap:25px;color:#bbc6dc}
-.links a:hover{color:#55e3ed}
-.btn{
-display:inline-block;border:0;
-background:linear-gradient(110deg,#7858f6,#3989ed);
-color:white;padding:13px 20px;border-radius:11px;
-font-weight:bold;cursor:pointer
-}
-.secondary{background:#202d49;border:1px solid #344466}
-.hero{
-min-height:570px;display:grid;
-grid-template-columns:1.1fr .9fr;
-align-items:center;gap:45px;padding:70px 0
-}
-.tag{display:inline-block;color:#55e3ed;border:1px solid #55e3ed55;padding:10px 15px;border-radius:30px;font-size:12px;letter-spacing:2px}
-.hero h1{font-size:clamp(45px,6vw,75px);line-height:1.05;margin:22px 0}
-.gradient{background:linear-gradient(90deg,#55e3ed,#a18aff);-webkit-background-clip:text;color:transparent}
-.hero p,.muted{color:#aab6d0;line-height:1.8}
-.actions{display:flex;gap:13px;margin-top:25px;flex-wrap:wrap}
-.dashboard,.card,.step,.stat,.modal-box{
-background:linear-gradient(145deg,#1b2948,#11182c);
-border:1px solid #293858;border-radius:18px
-}
-.dashboard{padding:25px;box-shadow:0 25px 70px #0008}
-.dash-top{display:flex;justify-content:space-between;color:#aab6d0}
-.online{color:#62e6b1}
-.dashboard h2{margin:25px 0 8px;font-size:27px}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
-.dash-box{background:#ffffff0d;padding:19px;border:1px solid #ffffff13;border-radius:13px}
-.dash-box strong{display:block;font-size:23px;margin-bottom:7px}
-.dash-box span{font-size:12px;color:#aab6d0}
-section{padding:65px 0}
-.heading{font-size:36px;margin-bottom:10px}
-.sub{color:#aab6d0;margin-bottom:28px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{padding:25px;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:#55e3ed}
-.icon{font-size:30px}
-.card h3{margin:16px 0 10px}
-.card p{color:#aab6d0;line-height:1.7;font-size:14px;min-height:50px}
-.price{color:#55e3ed;font-size:21px;font-weight:bold;margin:20px 0}
-.card button{width:100%}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.step{padding:23px}
-.step b{color:#55e3ed}
-.step h3{margin:12px 0}
-.contact{
-background:linear-gradient(110deg,#20234b,#102c43);
-border:1px solid #53618d;border-radius:22px;padding:35px;
-display:flex;justify-content:space-between;align-items:center;gap:20px
-}
-footer{border-top:1px solid #293858;padding:30px 0;color:#aab6d0}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{padding:25px;width:100%;max-width:450px;max-height:90vh;overflow-y:auto}
-.modal-box h2{margin-bottom:10px}
-.field{margin:14px 0}
-.field label{display:block;color:#aab6d0;margin-bottom:7px;font-size:13px}
-.field input,.field textarea{
-width:100%;padding:13px;border:1px solid #344466;
-border-radius:9px;background:#0b1223;color:white
-}
-.field textarea{height:90px}
-.modal-buttons{display:flex;gap:10px}
-.modal-buttons button{flex:1}
-.admin{display:none;padding:40px 0}
-.admin.show{display:block}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
-.stat{padding:20px}
-.stat span{color:#aab6d0;font-size:13px}
-.stat strong{display:block;font-size:25px;margin-top:10px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:#121c33;min-width:700px}
-td,th{padding:13px;border-bottom:1px solid #293858;text-align:left}
-th{color:#55e3ed}
-td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;border-radius:7px}
-.note{font-size:12px;color:#ffd58a;line-height:1.6;margin-top:20px}
-.track-box{max-width:650px;padding:25px;background:linear-gradient(145deg,#1b2948,#11182c);border:1px solid #293858;border-radius:18px}
-.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.track-result{display:none;margin-top:18px;padding:18px;border:1px solid #344466;border-radius:12px;background:#ffffff0b;line-height:1.8}
-.track-result.show{display:block}
-.track-result strong{color:#55e3ed}
-#message{margin-top:12px;font-size:13px;color:#55e3ed;line-height:1.6}
-@media(max-width:750px){
-.hero{grid-template-columns:1fr}
-.cards,.steps,.stats{grid-template-columns:1fr}
-.links{display:none}
-.track-grid{grid-template-columns:1fr}
-.contact{flex-direction:column;align-items:flex-start}
-.hero h1{font-size:48px}
+background:#070b18;
+color:#fff;
+overflow-x:hidden;
 }
 
-/* PORTFOLIO GALLERY */
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.portfolio-card{overflow:hidden;border:1px solid #293858;border-radius:18px;background:linear-gradient(145deg,#1b2948,#11182c);transition:.25s}
-.portfolio-card:hover{transform:translateY(-6px);border-color:#55e3ed}
-.portfolio-art{height:190px;display:flex;align-items:center;justify-content:center;padding:22px;position:relative;overflow:hidden}
-.portfolio-art.brand{background:radial-gradient(circle at 25% 25%,#8a6bff,#211b54 55%,#10152d)}
-.portfolio-art.cv{background:linear-gradient(135deg,#dce7f2,#91a8c4)}
-.portfolio-art.social{background:linear-gradient(135deg,#f7a7a1,#7548b8)}
-.mock-brand{font-size:35px;font-weight:900;letter-spacing:5px;text-shadow:0 8px 25px #0006}
-.mock-cv{background:#fff;color:#24334c;width:150px;height:170px;padding:17px;box-shadow:0 12px 30px #0004;font-size:9px}
-.mock-cv b{display:block;font-size:17px;margin-bottom:8px}
-.mock-cv i{display:block;height:5px;background:#b8c7d9;margin:8px 0;border-radius:4px}
-.mock-social{display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:rotate(-5deg)}
-.mock-social span{width:78px;height:78px;border-radius:12px;background:#fff9;color:#43245f;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 8px 20px #0003}
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 10% 10%,#34236b66,transparent 35%),
+radial-gradient(circle at 90% 30%,#075b7766,transparent 35%),
+radial-gradient(circle at 50% 90%,#34236b44,transparent 40%);
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.wrap{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#080c19eF;
+backdrop-filter:blur(18px);
+border-bottom:1px solid #ffffff12;
+}
+
+nav{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+letter-spacing:3px;
+}
+
+.logo span{color:#55e3ed}
+
+.links{
+display:flex;
+gap:23px;
+font-size:14px;
+color:#bdc9df;
+}
+
+.links a:hover{color:#55e3ed}
+
+.btn{
+display:inline-block;
+padding:13px 21px;
+border:0;
+border-radius:11px;
+background:linear-gradient(110deg,#7959ff,#248fe9);
+color:white;
+font-weight:bold;
+transition:.25s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 30px #6552ff55;
+}
+
+.secondary{
+background:#ffffff0d;
+border:1px solid #ffffff20;
+}
+
+.hero{
+min-height:590px;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+align-items:center;
+gap:45px;
+padding:70px 0;
+}
+
+.tag{
+display:inline-block;
+padding:10px 16px;
+border:1px solid #55e3ed66;
+border-radius:30px;
+color:#55e3ed;
+font-size:12px;
+letter-spacing:2px;
+}
+
+.hero h1{
+font-size:clamp(45px,6vw,75px);
+line-height:1.08;
+margin:22px 0;
+}
+
+.gradient{
+background:linear-gradient(90deg,#55e3ed,#a18aff,#ff79d1);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p,.muted{
+color:#aab6d0;
+line-height:1.8;
+}
+
+.actions{
+display:flex;
+gap:13px;
+margin-top:28px;
+flex-wrap:wrap;
+}
+
+.dashboard-preview,.card,.step,.modal-box,.track-box{
+background:linear-gradient(145deg,#ffffff12,#ffffff05);
+border:1px solid #ffffff1b;
+border-radius:20px;
+backdrop-filter:blur(18px);
+}
+
+.dashboard-preview{
+padding:27px;
+box-shadow:0 25px 80px #0008;
+}
+
+.dash-top{
+display:flex;
+justify-content:space-between;
+color:#aab6d0;
+font-size:13px;
+}
+
+.online{color:#62e6b1}
+
+.dashboard-preview h2{
+margin:30px 0 8px;
+font-size:28px;
+}
+
+.dash-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-top:25px;
+}
+
+.dash-box{
+padding:20px;
+background:#ffffff0b;
+border:1px solid #ffffff12;
+border-radius:14px;
+}
+
+.dash-box strong{
+display:block;
+font-size:25px;
+margin-bottom:6px;
+}
+
+.dash-box span{
+font-size:12px;
+color:#aab6d0;
+}
+
+section{padding:65px 0}
+
+.heading{
+font-size:36px;
+margin-bottom:10px;
+}
+
+.sub{
+color:#aab6d0;
+margin-bottom:30px;
+line-height:1.7;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.card{
+padding:25px;
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:#55e3ed77;
+box-shadow:0 15px 40px #0005;
+}
+
+.icon{font-size:34px}
+
+.card h3{margin:15px 0 10px}
+
+.card p{
+color:#aab6d0;
+font-size:14px;
+line-height:1.7;
+min-height:50px;
+}
+
+.price{
+color:#55e3ed;
+font-size:21px;
+font-weight:bold;
+margin:20px 0;
+}
+
+.card button{width:100%}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.step{padding:25px}
+.step b{color:#55e3ed}
+.step h3{margin:13px 0}
+
+.contact{
+padding:35px;
+border:1px solid #ffffff20;
+border-radius:22px;
+background:linear-gradient(110deg,#31265b,#103c55);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+}
+
+footer{
+border-top:1px solid #ffffff18;
+padding:30px 0;
+color:#aab6d0;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000d;
+z-index:100;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+padding:25px;
+width:100%;
+max-width:460px;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.modal-box h2{margin-bottom:12px}
+
+.field{margin:15px 0}
+
+.field label{
+display:block;
+color:#aab6d0;
+margin-bottom:7px;
+font-size:13px;
+}
+
+.field input,.field textarea,.field select{
+width:100%;
+padding:13px;
+border:1px solid #ffffff22;
+border-radius:10px;
+background:#0b1223;
+color:white;
+outline:none;
+}
+
+.field input:focus,.field textarea:focus{
+border-color:#55e3ed;
+}
+
+.field textarea{
+height:90px;
+resize:vertical;
+}
+
+.modal-buttons{
+display:flex;
+gap:10px;
+}
+
+.modal-buttons button{flex:1}
+
+#message,#loginMessage{
+margin-top:12px;
+font-size:13px;
+color:#55e3ed;
+}
+
+/* TRACKING */
+
+.track-box{
+max-width:700px;
+padding:25px;
+}
+
+.track-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.track-result{
+display:none;
+margin-top:18px;
+padding:18px;
+background:#ffffff0b;
+border:1px solid #ffffff20;
+border-radius:12px;
+line-height:1.9;
+}
+
+.track-result.show{display:block}
+
+.track-result strong{color:#55e3ed}
+
+/* PORTFOLIO */
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.portfolio-card{
+border:1px solid #ffffff20;
+border-radius:18px;
+overflow:hidden;
+background:#ffffff0b;
+transition:.25s;
+}
+
+.portfolio-card:hover{transform:translateY(-5px)}
+
+.portfolio-art{
+height:180px;
+display:grid;
+place-items:center;
+font-size:55px;
+background:linear-gradient(135deg,#44327c,#142e55);
+}
+
 .portfolio-info{padding:20px}
 .portfolio-info h3{margin-bottom:8px}
-.portfolio-info p{color:#aab6d0;font-size:14px;line-height:1.6}
-.portfolio-label{display:inline-block;color:#55e3ed;font-size:11px;letter-spacing:1.5px;margin-bottom:10px}
-@media(max-width:750px){.portfolio-grid{grid-template-columns:1fr}}
+.portfolio-info p{color:#aab6d0;font-size:14px;line-height:1.7}
+
+/* ADMIN DASHBOARD */
+
+#admin{
+display:none;
+padding:35px 0 70px;
+}
+
+#admin.show{display:block}
+
+.admin-layout{
+display:grid;
+grid-template-columns:245px 1fr;
+gap:22px;
+align-items:start;
+}
+
+.admin-sidebar{
+position:sticky;
+top:100px;
+padding:22px;
+border:1px solid #ffffff18;
+border-radius:20px;
+background:#11182bdc;
+backdrop-filter:blur(20px);
+}
+
+.admin-brand{
+font-size:23px;
+font-weight:900;
+letter-spacing:2px;
+margin-bottom:25px;
+}
+
+.admin-brand span{color:#55e3ed}
+
+.admin-nav{
+display:grid;
+gap:9px;
+}
+
+.admin-nav button{
+width:100%;
+text-align:left;
+padding:13px;
+border:1px solid transparent;
+border-radius:11px;
+background:transparent;
+color:#bdc9df;
+font-size:14px;
+}
+
+.admin-nav button:hover,
+.admin-nav button.active{
+background:linear-gradient(110deg,#7959ff44,#248fe944);
+border-color:#ffffff20;
+color:white;
+}
+
+.admin-main{min-width:0}
+
+.admin-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.admin-header h1{
+font-size:30px;
+}
+
+.admin-header p{
+color:#aab6d0;
+font-size:13px;
+margin-top:7px;
+}
+
+.admin-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.admin-stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin-bottom:20px;
+}
+
+.admin-stat{
+padding:20px;
+border:1px solid #ffffff19;
+border-radius:17px;
+background:linear-gradient(145deg,#ffffff12,#ffffff05);
+}
+
+.admin-stat .stat-icon{
+font-size:24px;
+margin-bottom:15px;
+}
+
+.admin-stat span{
+display:block;
+font-size:12px;
+color:#aab6d0;
+}
+
+.admin-stat strong{
+display:block;
+font-size:25px;
+margin-top:9px;
+}
+
+.admin-panel{
+padding:22px;
+border:1px solid #ffffff18;
+border-radius:18px;
+background:#11182bdc;
+margin-bottom:20px;
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:18px;
+}
+
+.panel-head h2{font-size:19px}
+
+.panel-head span{
+font-size:12px;
+color:#55e3ed;
+}
+
+.admin-overview{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.payment-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:13px 0;
+border-bottom:1px solid #ffffff12;
+font-size:13px;
+}
+
+.payment-row:last-child{border:0}
+
+.payment-row span{color:#aab6d0}
+
+.notification{
+padding:13px;
+border:1px solid #ffffff12;
+border-radius:11px;
+margin-bottom:10px;
+background:#ffffff08;
+font-size:13px;
+line-height:1.6;
+}
+
+.notification b{color:#55e3ed}
+
+.search-input{
+width:100%;
+max-width:300px;
+padding:11px 13px;
+border:1px solid #ffffff22;
+border-radius:9px;
+background:#0b1223;
+color:white;
+}
+
+.table-wrap{
+overflow-x:auto;
+border-radius:12px;
+}
+
+table{
+width:100%;
+min-width:950px;
+border-collapse:collapse;
+font-size:12px;
+background:#0d1528;
+}
+
+td,th{
+padding:13px;
+border-bottom:1px solid #ffffff12;
+text-align:left;
+}
+
+th{
+color:#55e3ed;
+background:#19243c;
+}
+
+td select{
+padding:8px;
+background:#202d49;
+color:white;
+border:1px solid #344466;
+border-radius:7px;
+}
+
+.badge{
+display:inline-block;
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+background:#ffffff14;
+}
+
+.badge.green{color:#62e6b1;background:#62e6b11c}
+.badge.yellow{color:#ffd58a;background:#ffd58a1c}
+.badge.red{color:#ff8b9b;background:#ff8b9b1c}
+
+.admin-note{
+color:#ffd58a;
+font-size:12px;
+line-height:1.7;
+margin-top:15px;
+}
+
+.admin-view{display:none}
+.admin-view.active{display:block}
+
+.admin-login-link{
+color:#aab6d0;
+font-size:12px;
+}
+
+@media(max-width:950px){
+.admin-layout{grid-template-columns:1fr}
+.admin-sidebar{position:static}
+.admin-nav{grid-template-columns:repeat(3,1fr)}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px){
+.hero{grid-template-columns:1fr}
+.links{display:none}
+.cards,.steps,.portfolio-grid{grid-template-columns:1fr}
+.track-grid{grid-template-columns:1fr}
+.contact{flex-direction:column;align-items:flex-start}
+.admin-overview{grid-template-columns:1fr}
+.admin-header{align-items:flex-start;flex-direction:column}
+.admin-nav{grid-template-columns:1fr 1fr}
+.hero h1{font-size:46px}
+.heading{font-size:29px}
+}
+
+@media(max-width:450px){
+.admin-stats{grid-template-columns:1fr 1fr}
+.admin-stat strong{font-size:20px}
+.admin-nav{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -150,7 +659,9 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <header>
 <div class="wrap">
 <nav>
+
 <div class="logo">VYBORA<span>.</span></div>
+
 <div class="links">
 <a href="#home">Home</a>
 <a href="#services">Services</a>
@@ -159,7 +670,9 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <a href="#tracking">Track Order</a>
 <a href="#contact">Contact</a>
 </div>
+
 <a href="#services" class="btn">Explore Now →</a>
+
 </nav>
 </div>
 </header>
@@ -167,80 +680,204 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <main id="website">
 
 <section class="hero wrap" id="home">
+
 <div>
 <span class="tag">✦ PREMIUM DIGITAL STUDIO</span>
+
 <h1>Turn Your Ideas Into <span class="gradient">Reality.</span></h1>
-<p>Welcome to VYBORA. We provide creative digital services and useful digital products to help individuals and businesses build a professional online presence.</p>
+
+<p>
+Welcome to VYBORA. We provide creative digital services
+and useful digital products to help individuals and
+businesses build a professional online presence.
+</p>
+
 <div class="actions">
 <a href="#services" class="btn">Explore Services →</a>
 <a href="#products" class="btn secondary">Digital Store</a>
 </div>
 </div>
 
-<div class="dashboard">
+<div class="dashboard-preview">
+
 <div class="dash-top">
 <span>VYBORA OVERVIEW</span>
 <span class="online">● ONLINE</span>
 </div>
+
 <h2>Grow Your <span class="gradient">Business.</span></h2>
+
 <p class="muted">Creative solutions for modern brands.</p>
+
 <div class="dash-grid">
 <div class="dash-box"><strong>01</strong><span>Choose Service</span></div>
 <div class="dash-box"><strong>02</strong><span>Place Order</span></div>
 <div class="dash-box"><strong>03</strong><span>Get Support</span></div>
 <div class="dash-box"><strong>04</strong><span>Receive Work</span></div>
 </div>
+
 </div>
 </section>
 
 <section class="wrap" id="services">
+
 <h2 class="heading">Our Services</h2>
-<p class="sub">One place for digital, creative, typing and document support. Prices are starting estimates; final scope and price are confirmed before work begins.</p>
+
+<p class="sub">
+Professional digital solutions for individuals, students and businesses.
+</p>
+
 <div class="cards">
-<div class="card"><div class="icon">🎨</div><h3>Logo & Branding</h3><p>Custom logo concepts, brand colours and a clean visual identity for your business.</p><div class="price">From Rs. 2,500</div><button class="btn" onclick="order('Logo & Branding',2500)">Order Now</button></div>
-<div class="card"><div class="icon">💻</div><h3>Website Development</h3><p>Responsive business websites, landing pages, portfolio sites and website updates.</p><div class="price">From Rs. 8,000</div><button class="btn" onclick="order('Website Development',8000)">Order Now</button></div>
-<div class="card"><div class="icon">📝</div><h3>Assignment Typing & Formatting</h3><p>Document typing, formatting, headings, references layout and proofreading support. You provide the academic content and instructions.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Assignment Typing & Formatting',500)">Order Now</button></div>
-<div class="card"><div class="icon">⌨️</div><h3>Data Entry & Typing</h3><p>Accurate data entry, PDF-to-Word typing, Excel sheets, copy typing and document conversion.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Data Entry & Typing',500)">Order Now</button></div>
-<div class="card"><div class="icon">📄</div><h3>CV & Resume Design</h3><p>Professional, readable CV and resume layouts for students, fresh graduates and professionals.</p><div class="price">From Rs. 1,500</div><button class="btn" onclick="order('CV & Resume Design',1500)">Order Now</button></div>
-<div class="card"><div class="icon">🖼️</div><h3>YouTube Thumbnails</h3><p>Eye-catching custom thumbnails designed to match your video topic and channel style.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('YouTube Thumbnail Design',500)">Order Now</button></div>
-<div class="card"><div class="icon">📱</div><h3>Social Media Posts</h3><p>Instagram, Facebook and promotional post designs for creators, shops and businesses.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('Social Media Post Design',500)">Order Now</button></div>
-<div class="card"><div class="icon">📊</div><h3>PowerPoint Presentations</h3><p>Clean and attractive slide design, formatting, charts and presentation polishing.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('PowerPoint Presentation Design',1000)">Order Now</button></div>
-<div class="card"><div class="icon">📑</div><h3>PDF & Word Services</h3><p>PDF editing, Word formatting, file conversion, page layout and document cleanup.</p><div class="price">From Rs. 500</div><button class="btn" onclick="order('PDF & Word Services',500)">Order Now</button></div>
-<div class="card"><div class="icon">✍️</div><h3>Content Writing & Proofreading</h3><p>Website copy, product descriptions, proofreading and grammar improvement.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('Content Writing & Proofreading',1000)">Order Now</button></div>
-<div class="card"><div class="icon">🛍️</div><h3>Product Listing</h3><p>Product titles, descriptions, catalogue formatting and online store listing support.</p><div class="price">From Rs. 1,000</div><button class="btn" onclick="order('Product Listing',1000)">Order Now</button></div>
-<div class="card"><div class="icon">🧩</div><h3>Custom Digital Work</h3><p>Have another digital task? Tell us what you need and get a custom quote before confirming.</p><div class="price">Custom Quote</div><button class="btn" onclick="order('Custom Digital Work',0)">Request Quote</button></div>
+
+<div class="card">
+<div class="icon">🎨</div>
+<h3>Logo & Branding</h3>
+<p>Custom logo concepts and professional brand identity.</p>
+<div class="price">From Rs. 2,500</div>
+<button class="btn" onclick="order('Logo & Branding',2500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Website Development</h3>
+<p>Responsive websites, landing pages and portfolio sites.</p>
+<div class="price">From Rs. 8,000</div>
+<button class="btn" onclick="order('Website Development',8000)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📝</div>
+<h3>Assignment Typing</h3>
+<p>Typing, document formatting and proofreading support.</p>
+<div class="price">From Rs. 500</div>
+<button class="btn" onclick="order('Assignment Typing',500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">⌨️</div>
+<h3>Data Entry & Typing</h3>
+<p>Data entry, PDF-to-Word and Excel sheet formatting.</p>
+<div class="price">From Rs. 500</div>
+<button class="btn" onclick="order('Data Entry & Typing',500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📄</div>
+<h3>CV & Resume Design</h3>
+<p>Modern and professional CV and resume layouts.</p>
+<div class="price">From Rs. 1,500</div>
+<button class="btn" onclick="order('CV & Resume Design',1500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🖼️</div>
+<h3>YouTube Thumbnails</h3>
+<p>Creative thumbnails for video creators and channels.</p>
+<div class="price">From Rs. 500</div>
+<button class="btn" onclick="order('YouTube Thumbnail Design',500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Social Media Posts</h3>
+<p>Promotional posts for Instagram and Facebook.</p>
+<div class="price">From Rs. 500</div>
+<button class="btn" onclick="order('Social Media Post Design',500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>PowerPoint Presentations</h3>
+<p>Professional slides and presentation formatting.</p>
+<div class="price">From Rs. 1,000</div>
+<button class="btn" onclick="order('PowerPoint Presentation',1000)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📑</div>
+<h3>PDF & Word Services</h3>
+<p>PDF editing, Word formatting and file conversion.</p>
+<div class="price">From Rs. 500</div>
+<button class="btn" onclick="order('PDF & Word Services',500)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">✍️</div>
+<h3>Content Writing</h3>
+<p>Website copy, product descriptions and proofreading.</p>
+<div class="price">From Rs. 1,000</div>
+<button class="btn" onclick="order('Content Writing',1000)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🛍️</div>
+<h3>Product Listing</h3>
+<p>Product titles, descriptions and catalogue formatting.</p>
+<div class="price">From Rs. 1,000</div>
+<button class="btn" onclick="order('Product Listing',1000)">Order Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🧩</div>
+<h3>Custom Digital Work</h3>
+<p>Tell us your requirements and request a custom quote.</p>
+<div class="price">Custom Quote</div>
+<button class="btn" onclick="order('Custom Digital Work',0)">Request Quote</button>
+</div>
+
 </div>
 </section>
 
 <section class="wrap" id="portfolio">
-<h2 class="heading">Our Creative Portfolio</h2>
-<p class="sub">A preview of the kind of creative work VYBORA can help you create.</p>
+
+<h2 class="heading">Creative Portfolio</h2>
+<p class="sub">Explore our sample design concepts.</p>
+
 <div class="portfolio-grid">
+
 <div class="portfolio-card">
-<div class="portfolio-art brand"><div class="mock-brand">VYBORA<span style="color:#55e3ed">.</span></div></div>
-<div class="portfolio-info"><span class="portfolio-label">BRANDING CONCEPT</span><h3>Modern Brand Identity</h3><p>A clean, premium visual direction for a modern digital brand.</p></div>
+<div class="portfolio-art">💻</div>
+<div class="portfolio-info">
+<h3>Website Design</h3>
+<p>Modern and responsive website concepts.</p>
 </div>
+</div>
+
 <div class="portfolio-card">
-<div class="portfolio-art cv"><div class="mock-cv"><b>YOUR NAME</b><span>PROFESSIONAL PROFILE</span><i></i><i style="width:75%"></i><br><b style="font-size:11px">EXPERIENCE</b><i></i><i></i><i style="width:65%"></i></div></div>
-<div class="portfolio-info"><span class="portfolio-label">RESUME DESIGN</span><h3>Professional CV Layout</h3><p>A neat and readable resume concept designed to present experience clearly.</p></div>
+<div class="portfolio-art">🎨</div>
+<div class="portfolio-info">
+<h3>Logo & Branding</h3>
+<p>Creative visual identity concepts.</p>
 </div>
+</div>
+
 <div class="portfolio-card">
-<div class="portfolio-art social"><div class="mock-social"><span>CREATE</span><span>GROW</span><span>YOUR</span><span>BRAND</span></div></div>
-<div class="portfolio-info"><span class="portfolio-label">SOCIAL MEDIA DESIGN</span><h3>Social Content Concepts</h3><p>Eye-catching post layouts and visual ideas for creators and small businesses.</p></div>
+<div class="portfolio-art">📄</div>
+<div class="portfolio-info">
+<h3>Professional CV</h3>
+<p>Clean and professional resume layouts.</p>
 </div>
 </div>
-<p class="note">Portfolio preview concepts are illustrative samples, not customer projects. Replace them with your completed work as your portfolio grows.</p>
+
+</div>
+
+<p class="admin-note">
+Portfolio cards are illustrative samples, not customer projects.
+</p>
+
 </section>
 
 <section class="wrap" id="products">
+
 <h2 class="heading">Digital Products</h2>
-<p class="sub">Useful resources for your daily work.</p>
+<p class="sub">Useful digital resources and templates.</p>
+
 <div class="cards">
 
 <div class="card">
 <div class="icon">📘</div>
 <h3>CV Template Pack</h3>
-<p>Editable CV templates for professionals.</p>
+<p>Editable CV templates.</p>
 <div class="price">Rs. 799</div>
 <button class="btn" onclick="order('CV Template Pack',799)">Buy Now</button>
 </div>
@@ -248,7 +885,7 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="card">
 <div class="icon">📱</div>
 <h3>Social Media Kit</h3>
-<p>Creative social media templates for brands.</p>
+<p>Social media design templates.</p>
 <div class="price">Rs. 1,199</div>
 <button class="btn" onclick="order('Social Media Kit',1199)">Buy Now</button>
 </div>
@@ -256,7 +893,7 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 <div class="card">
 <div class="icon">📊</div>
 <h3>Business Planner</h3>
-<p>Planning templates for small businesses.</p>
+<p>Business planning templates.</p>
 <div class="price">Rs. 999</div>
 <button class="btn" onclick="order('Business Planner',999)">Buy Now</button>
 </div>
@@ -265,176 +902,447 @@ td select{padding:8px;background:#202d49;color:white;border:1px solid #344466;bo
 </section>
 
 <section class="wrap">
+
 <h2 class="heading">How It Works</h2>
 <p class="sub">Three simple steps to get started.</p>
+
 <div class="steps">
-<div class="step"><b>STEP 01</b><h3>Choose</h3><p class="muted">Select a service or product.</p></div>
-<div class="step"><b>STEP 02</b><h3>Contact</h3><p class="muted">Send your requirements on WhatsApp.</p></div>
-<div class="step"><b>STEP 03</b><h3>Receive</h3><p class="muted">Confirm delivery and receive your order.</p></div>
+
+<div class="step">
+<b>STEP 01</b>
+<h3>Choose</h3>
+<p class="muted">Select your required service or product.</p>
+</div>
+
+<div class="step">
+<b>STEP 02</b>
+<h3>Place Order</h3>
+<p class="muted">Submit your details and project requirements.</p>
+</div>
+
+<div class="step">
+<b>STEP 03</b>
+<h3>Receive</h3>
+<p class="muted">Get updates and receive your completed work.</p>
+</div>
+
 </div>
 </section>
 
 <section class="wrap" id="tracking">
+
 <h2 class="heading">Track Your Order</h2>
-<p class="sub">Enter the Order ID and phone number you used when placing your order.</p>
+<p class="sub">Enter your Order ID and registered phone number.</p>
+
 <div class="track-box">
+
 <form id="trackForm">
+
 <div class="track-grid">
+
 <div class="field">
 <label>Order ID</label>
-<input id="trackOrderId" type="number" min="1" required placeholder="e.g. 1024">
+<input id="trackOrderId" type="number" min="1" required placeholder="Order ID">
 </div>
+
 <div class="field">
 <label>Phone Number</label>
 <input id="trackPhone" type="tel" required placeholder="03XXXXXXXXX">
 </div>
+
 </div>
+
 <button class="btn" type="submit" id="trackButton">Track Order →</button>
+
 <p id="trackMessage" class="muted" style="margin-top:12px"></p>
+
 <div id="trackResult" class="track-result"></div>
+
 </form>
 </div>
 </section>
 
 <section class="wrap" id="contact">
+
 <div class="contact">
+
 <div>
 <h2>Let's Build Something Great.</h2>
 <p class="muted">Have a project? Contact our team today.</p>
 </div>
-<a class="btn" href="https://wa.me/923256493273" target="_blank">WhatsApp Us →</a>
+
+<a class="btn" href="https://wa.me/923256493273" target="_blank">
+WhatsApp Us →
+</a>
+
 </div>
 </section>
+
 </main>
 
-<section class="admin wrap" id="admin">
-<h2 class="heading">VYBORA Admin Dashboard</h2>
-<p class="muted" id="adminEmail"></p>
+<!-- ADMIN DASHBOARD -->
 
-<div class="stats">
-<div class="stat"><span>Total Orders</span><strong id="ordersCount">0</strong></div>
-<div class="stat"><span>Potential Order Value</span><strong id="orderValue">Rs. 0</strong></div>
-<div class="stat"><span>Pending Orders</span><strong id="pendingCount">0</strong></div>
+<section id="admin" class="wrap">
+
+<div class="admin-layout">
+
+<aside class="admin-sidebar">
+
+<div class="admin-brand">VYBORA<span>.</span></div>
+
+<div class="admin-nav">
+
+<button class="active" onclick="adminPage('overview',this)">📊 Dashboard</button>
+
+<button onclick="adminPage('orders',this)">📦 Orders</button>
+
+<button onclick="adminPage('payments',this)">💳 Payments</button>
+
+<button onclick="adminPage('notifications',this)">🔔 Notifications</button>
+
+<button onclick="adminPage('settings',this)">⚙️ Settings</button>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+</aside>
+
+<div class="admin-main">
+
+<div class="admin-header">
+
+<div>
+<h1>Welcome Back 👋</h1>
+<p id="adminEmail">VYBORA Admin Dashboard</p>
 </div>
 
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
-<button class="btn" onclick="showOrders()">Refresh Orders ↻</button>
-<button class="btn secondary" onclick="logout()">Logout</button>
+<div class="admin-actions">
+<button class="btn secondary" onclick="showOrders()">↻ Refresh</button>
 </div>
 
-<div class="table-wrap" id="ordersTable"></div>
-<p id="adminMessage" class="note"></p>
+</div>
+
+<!-- OVERVIEW -->
+
+<div class="admin-view active" id="view-overview">
+
+<div class="admin-stats">
+
+<div class="admin-stat">
+<div class="stat-icon">📦</div>
+<span>Total Orders</span>
+<strong id="ordersCount">0</strong>
+</div>
+
+<div class="admin-stat">
+<div class="stat-icon">⏳</div>
+<span>Pending Orders</span>
+<strong id="pendingCount">0</strong>
+</div>
+
+<div class="admin-stat">
+<div class="stat-icon">💰</div>
+<span>Order Value</span>
+<strong id="orderValue">Rs. 0</strong>
+</div>
+
+<div class="admin-stat">
+<div class="stat-icon">✅</div>
+<span>Paid Orders</span>
+<strong id="paidCount">0</strong>
+</div>
+
+</div>
+
+<div class="admin-overview">
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Payment Overview</h2>
+<span>SUMMARY</span>
+</div>
+
+<div class="payment-row">
+<span>Paid Orders</span>
+<b id="paymentPaid">0</b>
+</div>
+
+<div class="payment-row">
+<span>Unpaid Orders</span>
+<b id="paymentUnpaid">0</b>
+</div>
+
+<div class="payment-row">
+<span>Under Review</span>
+<b id="paymentReview">0</b>
+</div>
+
+<div class="payment-row">
+<span>Rejected Payments</span>
+<b id="paymentRejected">0</b>
+</div>
+
+<p class="admin-note">
+Payment status must only be updated after manually checking the actual transaction.
+</p>
+
+</div>
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Recent Notifications</h2>
+<span>ACTIVITY</span>
+</div>
+
+<div id="recentNotifications">
+<p class="muted">Loading notifications...</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- ORDERS -->
+
+<div class="admin-view" id="view-orders">
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Customer Orders</h2>
+<input class="search-input" id="orderSearch" placeholder="Search orders..." oninput="filterOrders()">
+</div>
+
+<div class="table-wrap" id="ordersTable">
+<p class="muted">Loading orders...</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PAYMENTS -->
+
+<div class="admin-view" id="view-payments">
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Payment Management</h2>
+<span>MANUAL VERIFICATION</span>
+</div>
+
+<div class="payment-row">
+<span>JazzCash Account</span>
+<b>03026853364</b>
+</div>
+
+<div class="payment-row">
+<span>Easypaisa Account</span>
+<b>03413184531</b>
+</div>
+
+<div class="payment-row">
+<span>Account Title</span>
+<b>Zafar Iqbal</b>
+</div>
+
+<p class="admin-note">
+Personal accounts are used. Payments are not automatically verified.
+Always check the transaction in your payment app before marking an order as Paid.
+</p>
+
+</div>
+
+</div>
+
+<!-- NOTIFICATIONS -->
+
+<div class="admin-view" id="view-notifications">
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Admin Notifications</h2>
+<span>ORDER ACTIVITY</span>
+</div>
+
+<div id="allNotifications">
+<p class="muted">Loading notifications...</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div class="admin-view" id="view-settings">
+
+<div class="admin-panel">
+
+<div class="panel-head">
+<h2>Dashboard Settings</h2>
+<span>ADMIN</span>
+</div>
+
+<p class="muted">Signed-in administrator:</p>
+<p id="settingsEmail" style="margin:10px 0 20px;color:#55e3ed"></p>
+
+<button class="btn secondary" onclick="showOrders()">Refresh Dashboard</button>
+
+<button class="btn" onclick="logout()">Logout</button>
+
+<p class="admin-note">
+Do not share your admin password with anyone.
+</p>
+
+</div>
+
+</div>
+
+<p id="adminMessage" class="admin-note"></p>
+
+</div>
+</div>
 </section>
 
 <footer>
 <div class="wrap">
-© 2026 VYBORA. All Rights Reserved.
-<a href="#" onclick="adminLogin(event)" style="float:right;color:#aab6d0">Admin Login</a>
-</div><div style="
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:18px;
-padding:25px 15px;
-border-top:1px solid #293858;
-">
+
+<p>© 2026 VYBORA. All Rights Reserved.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:17px;margin-top:20px;justify-content:center">
 
 <a href="about.html">About Us</a>
-
 <a href="why-us.html">Why Choose Us</a>
-
+<a href="how-it-works.html">How It Works</a>
+<a href="portfolio.html">Portfolio</a>
 <a href="faq.html">FAQ</a>
-
 <a href="privacy.html">Privacy Policy</a>
-
-<a href="terms.html">Terms & Conditions</a>
-
+<a href="terms.html">Terms</a>
 <a href="refund.html">Refund Policy</a>
+<a href="contact.html">Contact</a>
 
-<a href="contact.html">Contact Us</a>
+</div>
 
-</div><div style="text-align:center;padding:20px;">
-<a href="how-it-works.html"
-style="
-display:inline-block;
-padding:13px 25px;
-background:#55e3ed;
-color:#08101e;
-text-decoration:none;
-border-radius:9px;
-font-weight:bold;
-">
-How It Works →
+<a href="#" onclick="adminLogin(event)" class="admin-login-link" style="display:block;text-align:center;margin-top:20px">
+Admin Login
 </a>
+
 </div>
 </footer>
 
+<!-- ORDER MODAL -->
+
 <div class="modal" id="orderModal">
+
 <div class="modal-box">
+
 <h2>Place Your Order</h2>
+
 <p class="muted" id="productName"></p>
+
 <form id="orderForm">
+
 <div class="field">
 <label>Your Name</label>
 <input id="name" required placeholder="Enter your name">
 </div>
+
 <div class="field">
 <label>Phone Number</label>
 <input id="phone" required type="tel" placeholder="03XXXXXXXXX">
 </div>
+
 <div class="field">
 <label>Order Details</label>
 <textarea id="details" placeholder="Tell us what you need"></textarea>
 </div>
+
 <div class="field">
 <label>Payment Method</label>
-<select id="paymentMethod" onchange="showPaymentInfo()" style="width:100%;padding:13px;border:1px solid #344466;border-radius:9px;background:#0b1223;color:white">
+
+<select id="paymentMethod" onchange="showPaymentInfo()">
 <option value="JazzCash">JazzCash</option>
 <option value="Easypaisa">Easypaisa</option>
 <option value="Pay Later">Pay Later / Confirm with VYBORA</option>
 </select>
+
 </div>
+
 <div id="paymentInfo" style="padding:13px;background:#ffffff0b;border:1px solid #344466;border-radius:9px;color:#aab6d0;line-height:1.7;font-size:13px">
-<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>.
+
+<strong style="color:#55e3ed">JazzCash</strong><br>
+Send payment to: <strong>03026853364</strong><br>
+Account Title: <strong>Zafar Iqbal</strong>
+
 </div>
+
 <div class="field">
 <label>Transaction ID (if already paid)</label>
 <input id="transactionId" placeholder="Enter transaction ID after payment">
 </div>
+
 <div class="modal-buttons">
+
 <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+
 <button type="submit" class="btn" id="submitOrder">Submit Order →</button>
+
 </div>
+
 <p id="message"></p>
+
 </form>
 </div>
 </div>
 
+<!-- LOGIN MODAL -->
+
 <div class="modal" id="loginModal">
+
 <div class="modal-box">
+
 <h2>Admin Login</h2>
-<p class="muted">Sign in with your admin email and password.</p>
+
+<p class="muted">Sign in with your administrator account.</p>
+
 <form id="loginForm">
+
 <div class="field">
 <label>Email</label>
-<input type="email" id="adminEmailInput" required placeholder="Your admin email">
+<input type="email" id="adminEmailInput" required>
 </div>
+
 <div class="field">
 <label>Password</label>
-<input type="password" id="adminPassword" required placeholder="Your password">
+<input type="password" id="adminPassword" required>
 </div>
+
 <div class="modal-buttons">
+
 <button type="button" class="btn secondary" onclick="closeLogin()">Cancel</button>
+
 <button type="submit" class="btn" id="loginButton">Login</button>
+
 </div>
+
 <p id="loginMessage"></p>
+
 </form>
 </div>
 </div>
 
 <script>
-// VYBORA SUPABASE CONNECTION
+
+/* SUPABASE CONNECTION */
+
 const SUPABASE_URL = "https://yicttfvvjazpqtsevraw.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_xAa_4nKfXX6LpBabyhePLA_64YAkOIg";
 
 const supabaseClient = window.supabase.createClient(
@@ -444,15 +1352,26 @@ SUPABASE_KEY
 
 const WHATSAPP = "923256493273";
 
+const ADMIN_UID = "06333438-19c1-4db6-a88e-26e4417a7107";
+
 let selectedProduct = "";
 let selectedPrice = 0;
+let cachedOrders = [];
+
+/* ORDER FORM */
 
 function order(product,price){
+
 selectedProduct=product;
 selectedPrice=price;
-document.getElementById("productName").innerText=product+" — Rs. "+price;
+
+document.getElementById("productName").innerText=
+product+" — Rs. "+price;
+
 document.getElementById("message").innerText="";
+
 document.getElementById("orderModal").classList.add("show");
+
 }
 
 function closeModal(){
@@ -460,309 +1379,744 @@ document.getElementById("orderModal").classList.remove("show");
 }
 
 function showPaymentInfo(){
+
 const method=document.getElementById("paymentMethod").value;
+
 const box=document.getElementById("paymentInfo");
+
 if(method==="JazzCash"){
-box.innerHTML='<strong style="color:#55e3ed">JazzCash</strong><br>Send payment to: <strong>03026853364</strong><br>Account Title: <strong>Zafar Iqbal</strong>.';
+
+box.innerHTML=
+'<strong style="color:#55e3ed">JazzCash</strong><br>'+
+'Send payment to: <strong>03026853364</strong><br>'+
+'Account Title: <strong>Zafar Iqbal</strong>';
+
 }else if(method==="Easypaisa"){
-box.innerHTML='<strong style="color:#55e3ed">Easypaisa</strong><br>Send payment to: <strong>03413184531</strong><br>Account Title: <strong>Zafar Iqbal</strong>.';
+
+box.innerHTML=
+'<strong style="color:#55e3ed">Easypaisa</strong><br>'+
+'Send payment to: <strong>03413184531</strong><br>'+
+'Account Title: <strong>Zafar Iqbal</strong>';
+
 }else{
-box.innerHTML='<strong style="color:#55e3ed">Pay Later</strong><br>VYBORA team WhatsApp par payment confirm karegi.';
-}
+
+box.innerHTML=
+'<strong style="color:#55e3ed">Pay Later</strong><br>'+
+'VYBORA team will confirm payment arrangements through WhatsApp.';
+
 }
 
+}
+
+/* SUBMIT ORDER */
+
 document.getElementById("orderForm").addEventListener("submit",async function(e){
+
 e.preventDefault();
 
 const button=document.getElementById("submitOrder");
+
 const messageBox=document.getElementById("message");
+
 button.disabled=true;
 button.innerText="Submitting...";
 
 const data={
+
 customer_name:document.getElementById("name").value.trim(),
+
 phone:document.getElementById("phone").value.trim(),
+
 service:selectedProduct,
+
 message:document.getElementById("details").value.trim(),
+
 price:selectedPrice
+
 };
 
 try{
+
 const {data:createdOrder,error}=await supabaseClient.rpc(
+
 "submit_vybora_order",
+
 {
+
 p_customer_name:data.customer_name,
+
 p_phone:data.phone,
+
 p_service:data.service,
+
 p_message:data.message,
+
 p_price:data.price
+
 }
+
 );
 
 if(error) throw error;
 
 const orderId=createdOrder;
+
 const paymentMethod=document.getElementById("paymentMethod").value;
+
 const transactionId=document.getElementById("transactionId").value.trim();
+
 if(transactionId){
-const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc("submit_vybora_payment",{
+
+const {data:paymentSaved,error:paymentError}=await supabaseClient.rpc(
+
+"submit_vybora_payment",
+
+{
+
 p_order_id:orderId,
+
 p_phone:data.phone,
+
 p_payment_method:paymentMethod,
+
 p_transaction_id:transactionId
-});
-if(paymentError) throw paymentError;
-if(!paymentSaved) throw new Error("Payment details could not be linked to this order.");
+
 }
+
+);
+
+if(paymentError) throw paymentError;
+
+if(!paymentSaved) throw new Error("Payment details could not be linked.");
+
+}
+
 const message=
-"Hello VYBORA!%0A"+
-"Order ID: "+orderId+"%0A"+
-"Product: "+encodeURIComponent(data.service)+"%0A"+
-"Name: "+encodeURIComponent(data.customer_name)+"%0A"+
-"Phone: "+encodeURIComponent(data.phone)+"%0A"+
-"Details: "+encodeURIComponent(data.message)+"%0APayment: "+encodeURIComponent(paymentMethod)+"%0ATransaction ID: "+encodeURIComponent(transactionId||"Not provided");
+
+"Hello VYBORA!\n"+
+
+"Order ID: "+orderId+"\n"+
+
+"Product: "+data.service+"\n"+
+
+"Name: "+data.customer_name+"\n"+
+
+"Phone: "+data.phone+"\n"+
+
+"Details: "+data.message+"\n"+
+
+"Payment: "+paymentMethod+"\n"+
+
+"Transaction ID: "+(transactionId||"Not provided");
 
 this.reset();
+
 showPaymentInfo();
+
 closeModal();
 
-window.open("https://wa.me/"+WHATSAPP+"?text="+message,"_blank");
+window.open(
+"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),
+"_blank"
+);
 
-alert("Your order has been submitted successfully!\nYour Order ID is: "+orderId+"\nPlease save this ID to track your order.");
+alert(
+"Order submitted successfully!\n"+
+"Your Order ID: "+orderId+
+"\nPlease save this ID."
+);
 
 }catch(error){
+
 console.error(error);
-messageBox.innerText="Order could not be submitted. Please try again or contact us on WhatsApp.";
+
+messageBox.innerText=
+"Order could not be submitted. Please contact WhatsApp support.";
+
 }finally{
+
 button.disabled=false;
 button.innerText="Submit Order →";
+
 }
+
 });
 
+/* TRACK ORDER */
+
 document.getElementById("trackForm").addEventListener("submit",async function(e){
+
 e.preventDefault();
+
 const button=document.getElementById("trackButton");
+
 const message=document.getElementById("trackMessage");
+
 const result=document.getElementById("trackResult");
+
 const orderId=Number(document.getElementById("trackOrderId").value);
+
 const phone=document.getElementById("trackPhone").value.trim();
 
 result.classList.remove("show");
+
 result.innerHTML="";
+
 message.innerText="Checking your order...";
+
 button.disabled=true;
 button.innerText="Checking...";
 
 try{
-const {data,error}=await supabaseClient.rpc("track_vybora_order",{
+
+const {data,error}=await supabaseClient.rpc(
+
+"track_vybora_order",
+
+{
+
 p_order_id:orderId,
+
 p_phone:phone
-});
+
+}
+
+);
 
 if(error) throw error;
 
 if(!data||!data.length){
-message.innerText="Order not found. Please check your Order ID and phone number.";
+
+message.innerText="Order not found. Check your details.";
+
 return;
+
 }
 
 const order=data[0];
 
 message.innerText="Order found successfully.";
 
-result.innerHTML=`<p><strong>Order ID:</strong> ${safe(orderId)}</p>
-<p><strong>Service / Product:</strong> ${safe(order.service||"-")}</p>
-<p><strong>Status:</strong> ${safe(order.status||"-")}</p>
-<p><strong>Price:</strong> Rs. ${Number(order.price||0).toLocaleString()}</p>
-<p><strong>Order Date:</strong> ${new Date(order.created_at).toLocaleString()}</p>`;
+result.innerHTML=
+
+"<p><strong>Order ID:</strong> "+safe(orderId)+"</p>"+
+
+"<p><strong>Service:</strong> "+safe(order.service||"-")+"</p>"+
+
+"<p><strong>Status:</strong> "+safe(order.status||"-")+"</p>"+
+
+"<p><strong>Price:</strong> Rs. "+Number(order.price||0).toLocaleString()+"</p>"+
+
+"<p><strong>Date:</strong> "+new Date(order.created_at).toLocaleString()+"</p>";
 
 result.classList.add("show");
 
 }catch(error){
+
 console.error(error);
-message.innerText="Could not track order right now. Please try again.";
+
+message.innerText="Could not track order. Please try again.";
+
 }finally{
+
 button.disabled=false;
 button.innerText="Track Order →";
+
 }
+
 });
 
+/* ADMIN LOGIN */
+
 function adminLogin(e){
+
 e.preventDefault();
+
 document.getElementById("loginMessage").innerText="";
+
 document.getElementById("loginModal").classList.add("show");
+
 }
 
 function closeLogin(){
+
 document.getElementById("loginModal").classList.remove("show");
+
 }
 
 document.getElementById("loginForm").addEventListener("submit",async function(e){
+
 e.preventDefault();
 
 const email=document.getElementById("adminEmailInput").value.trim();
+
 const password=document.getElementById("adminPassword").value;
+
 const message=document.getElementById("loginMessage");
+
 const button=document.getElementById("loginButton");
 
 button.disabled=true;
 button.innerText="Logging in...";
 
+try{
+
 const {data,error}=await supabaseClient.auth.signInWithPassword({
+
 email,
 password
+
 });
+
+if(error) throw error;
+
+if(data.user.id!==ADMIN_UID){
+
+await supabaseClient.auth.signOut();
+
+throw new Error("This account is not authorized as admin.");
+
+}
+
+closeLogin();
+
+await openAdmin(data.user);
+
+}catch(error){
+
+message.innerText=error.message;
+
+}finally{
 
 button.disabled=false;
 button.innerText="Login";
 
-if(error){
-message.innerText="Login failed. Check your email and password.";
-return;
 }
 
-if(data.user.id!=="06333438-19c1-4db6-a88e-26e4417a7107"){
-await supabaseClient.auth.signOut();
-message.innerText="This account is not authorized as admin.";
-return;
-}
-
-closeLogin();
-openAdmin(data.user);
 });
 
+/* OPEN ADMIN */
+
 async function openAdmin(user){
+
 document.getElementById("website").style.display="none";
+
 document.getElementById("admin").classList.add("show");
-document.getElementById("adminEmail").innerText="Logged in: "+user.email;
+
+document.getElementById("adminEmail").innerText=
+"Logged in: "+user.email;
+
+document.getElementById("settingsEmail").innerText=user.email;
+
 await showOrders();
+
 }
 
+/* ADMIN NAVIGATION */
+
+function adminPage(page,button){
+
+document.querySelectorAll(".admin-view").forEach(el=>{
+el.classList.remove("active");
+});
+
+document.getElementById("view-"+page).classList.add("active");
+
+document.querySelectorAll(".admin-nav button").forEach(el=>{
+el.classList.remove("active");
+});
+
+button.classList.add("active");
+
+if(page==="orders"||page==="payments"){
+renderOrders();
+}
+
+}
+
+/* LOAD ORDERS */
+
 async function showOrders(){
+
 const table=document.getElementById("ordersTable");
+
 const info=document.getElementById("adminMessage");
 
 table.innerHTML="<p class='muted'>Loading orders...</p>";
+
 info.innerText="";
 
 const {data:orders,error}=await supabaseClient
+
 .from("orders")
+
 .select("*")
+
 .order("created_at",{ascending:false});
 
 if(error){
+
 table.innerHTML="<p class='muted'>Could not load orders.</p>";
+
 info.innerText=error.message;
+
 return;
+
 }
+
+cachedOrders=orders||[];
+
+updateDashboardStats();
+
+renderOrders();
+
+renderNotifications();
+
+}
+
+/* DASHBOARD STATISTICS */
+
+function updateDashboardStats(){
+
+const orders=cachedOrders;
+
+const total=orders.reduce((sum,o)=>sum+Number(o.price||0),0);
+
+const pending=orders.filter(o=>
+o.status==="new"||
+o.status==="Pending"
+).length;
+
+const paid=orders.filter(o=>
+o.payment_status==="Paid"
+).length;
+
+const unpaid=orders.filter(o=>
+!o.payment_status||
+o.payment_status==="Unpaid"
+).length;
+
+const review=orders.filter(o=>
+o.payment_status==="Under Review"
+).length;
+
+const rejected=orders.filter(o=>
+o.payment_status==="Rejected"
+).length;
 
 document.getElementById("ordersCount").innerText=orders.length;
 
-const total=orders.reduce((sum,o)=>sum+Number(o.price||0),0);
-document.getElementById("orderValue").innerText="Rs. "+total.toLocaleString();
+document.getElementById("pendingCount").innerText=pending;
 
-document.getElementById("pendingCount").innerText=
-orders.filter(o=>o.status==="new"||o.status==="Pending").length;
+document.getElementById("orderValue").innerText=
+"Rs. "+total.toLocaleString();
 
-if(!orders.length){
-table.innerHTML="<p class='muted'>No customer orders yet.</p>";
-return;
+document.getElementById("paidCount").innerText=paid;
+
+document.getElementById("paymentPaid").innerText=paid;
+
+document.getElementById("paymentUnpaid").innerText=unpaid;
+
+document.getElementById("paymentReview").innerText=review;
+
+document.getElementById("paymentRejected").innerText=rejected;
+
 }
 
-let html=`<table>
-<tr>
-<th>Name</th>
-<th>Phone</th>
-<th>Service</th>
-<th>Price</th>
-<th>Details</th>
-<th>Date</th>
-<th>Order Status</th>
-<th>Payment Method</th>
-<th>Transaction ID</th>
-<th>Payment Status</th>
-</tr>`;
+/* ORDER TABLE */
 
-orders.forEach(o=>{
-html+=`<tr>
-<td>${safe(o.customer_name)}</td>
-<td>${safe(o.phone)}</td>
-<td>${safe(o.service)}</td>
-<td>Rs. ${Number(o.price||0).toLocaleString()}</td>
-<td>${safe(o.message||"-")}</td>
-<td>${new Date(o.created_at).toLocaleDateString()}</td>
-<td>
-<select onchange="updateStatus(${Number(o.id)},this.value)">
-<option value="new" ${o.status==="new"?"selected":""}>New</option>
-<option value="Pending" ${o.status==="Pending"?"selected":""}>Pending</option>
-<option value="Processing" ${o.status==="Processing"?"selected":""}>Processing</option>
-<option value="Completed" ${o.status==="Completed"?"selected":""}>Completed</option>
-<option value="Cancelled" ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
-</select>
-</td>
-<td>${safe(o.payment_method||"Not selected")}</td>
-<td>${safe(o.transaction_id||"-")}</td>
-<td><select onchange="updatePaymentStatus(${Number(o.id)},this.value)">
-<option value="Unpaid" ${(o.payment_status||"Unpaid")==="Unpaid"?"selected":""}>Unpaid</option>
-<option value="Under Review" ${o.payment_status==="Under Review"?"selected":""}>Under Review</option>
-<option value="Paid" ${o.payment_status==="Paid"?"selected":""}>Paid</option>
-<option value="Rejected" ${o.payment_status==="Rejected"?"selected":""}>Rejected</option>
-</select></td>
-</tr>`;
+function renderOrders(){
+
+const table=document.getElementById("ordersTable");
+
+let html=
+
+"<table>"+
+
+"<tr>"+
+
+"<th>Order ID</th>"+
+
+"<th>Name</th>"+
+
+"<th>Phone</th>"+
+
+"<th>Service</th>"+
+
+"<th>Price</th>"+
+
+"<th>Date</th>"+
+
+"<th>Order Status</th>"+
+
+"<th>Payment</th>"+
+
+"<th>Transaction ID</th>"+
+
+"<th>Payment Status</th>"+
+
+"</tr>";
+
+cachedOrders.forEach(o=>{
+
+html+=
+
+"<tr>"+
+
+"<td>"+safe(o.id)+"</td>"+
+
+"<td>"+safe(o.customer_name)+"</td>"+
+
+"<td>"+safe(o.phone)+"</td>"+
+
+"<td>"+safe(o.service)+"</td>"+
+
+"<td>Rs. "+Number(o.price||0).toLocaleString()+"</td>"+
+
+"<td>"+new Date(o.created_at).toLocaleDateString()+"</td>"+
+
+"<td>"+
+
+"<select onchange='updateStatus("+Number(o.id)+",this.value)'>"+
+
+option("new","New",o.status)+
+
+option("Pending","Pending",o.status)+
+
+option("Processing","Processing",o.status)+
+
+option("Completed","Completed",o.status)+
+
+option("Cancelled","Cancelled",o.status)+
+
+"</select>"+
+
+"</td>"+
+
+"<td>"+safe(o.payment_method||"Not selected")+"</td>"+
+
+"<td>"+safe(o.transaction_id||"-")+"</td>"+
+
+"<td>"+
+
+"<select onchange='updatePaymentStatus("+Number(o.id)+",this.value)'>"+
+
+option("Unpaid","Unpaid",o.payment_status||"Unpaid")+
+
+option("Under Review","Under Review",o.payment_status)+
+
+option("Paid","Paid",o.payment_status)+
+
+option("Rejected","Rejected",o.payment_status)+
+
+"</select>"+
+
+"</td>"+
+
+"</tr>";
+
 });
 
 html+="</table>";
-table.innerHTML=html;
+
+if(!cachedOrders.length){
+
+table.innerHTML="<p class='muted'>No customer orders yet.</p>";
+
+return;
+
 }
+
+table.innerHTML=html;
+
+}
+
+/* TABLE OPTION */
+
+function option(value,label,current){
+
+return "<option value='"+value+"' "+
+(current===value?"selected":"")+
+">"+label+"</option>";
+
+}
+
+/* SEARCH ORDERS */
+
+function filterOrders(){
+
+const query=document.getElementById("orderSearch").value.toLowerCase();
+
+const rows=document.querySelectorAll("#ordersTable tr");
+
+rows.forEach((row,index)=>{
+
+if(index===0)return;
+
+row.style.display=row.innerText.toLowerCase().includes(query)?"":"none";
+
+});
+
+}
+
+/* NOTIFICATIONS */
+
+function renderNotifications(){
+
+const recent=document.getElementById("recentNotifications");
+
+const all=document.getElementById("allNotifications");
+
+if(!cachedOrders.length){
+
+recent.innerHTML="<p class='muted'>No new order activity.</p>";
+
+all.innerHTML="<p class='muted'>No notifications available.</p>";
+
+return;
+
+}
+
+let html="";
+
+cachedOrders.slice(0,10).forEach(o=>{
+
+html+=
+
+"<div class='notification'>"+
+
+"<b>Order #"+safe(o.id)+"</b><br>"+
+
+safe(o.customer_name)+" placed an order for "+safe(o.service)+".<br>"+
+
+"<span class='muted'>Status: "+safe(o.status||"New")+"</span>"+
+
+"</div>";
+
+});
+
+recent.innerHTML=html;
+
+all.innerHTML=html;
+
+}
+
+/* UPDATE PAYMENT */
 
 async function updatePaymentStatus(id,paymentStatus){
-const {error}=await supabaseClient.from("orders").update({payment_status:paymentStatus}).eq("id",id);
-if(error){alert("Payment status update failed: "+error.message);}
-else{alert("Payment status updated. Please verify the actual payment before marking Paid.");await showOrders();}
+
+if(paymentStatus==="Paid"){
+
+if(!confirm("Have you manually verified the actual payment in your JazzCash/Easypaisa account?")){
+
+await showOrders();
+
+return;
+
 }
 
-async function updateStatus(id,status){
+}
+
 const {error}=await supabaseClient
+
 .from("orders")
-.update({status:status})
+
+.update({payment_status:paymentStatus})
+
 .eq("id",id);
 
 if(error){
-alert("Status update failed: "+error.message);
+
+alert("Payment update failed: "+error.message);
+
 }else{
-alert("Order status updated!");
+
+alert("Payment status updated.");
+
 await showOrders();
+
 }
+
 }
+
+/* UPDATE ORDER */
+
+async function updateStatus(id,status){
+
+const {error}=await supabaseClient
+
+.from("orders")
+
+.update({status:status})
+
+.eq("id",id);
+
+if(error){
+
+alert("Order status update failed: "+error.message);
+
+}else{
+
+alert("Order status updated.");
+
+await showOrders();
+
+}
+
+}
+
+/* LOGOUT */
 
 async function logout(){
+
 await supabaseClient.auth.signOut();
+
 document.getElementById("admin").classList.remove("show");
+
 document.getElementById("website").style.display="block";
+
+window.scrollTo(0,0);
+
 }
 
+/* SAFE TEXT */
+
 function safe(value){
+
 return String(value??"").replace(/[&<>"']/g,c=>({
+
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#39;"
+
 }[c]));
+
 }
 
-// Restore existing admin session if available
+/* RESTORE ADMIN SESSION */
+
 (async()=>{
+
 const {data}=await supabaseClient.auth.getSession();
 
 if(data.session){
-if(data.session.user.id==="06333438-19c1-4db6-a88e-26e4417a7107"){
-openAdmin(data.session.user);
+
+if(data.session.user.id===ADMIN_UID){
+
+await openAdmin(data.session.user);
+
 }else{
+
 await supabaseClient.auth.signOut();
+
 }
+
 }
+
 })();
+
 </script>
 
 </body>
